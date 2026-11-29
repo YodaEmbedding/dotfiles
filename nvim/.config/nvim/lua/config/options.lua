@@ -73,11 +73,6 @@ local options = {
 
 }
 
----@format disable-next
-if vim.fn.exists("+termguicolors") then
-  options.termguicolors = true        -- True color (24-bit)
-end
-
 for k, v in pairs(options) do
   vim.opt[k] = v
 end
