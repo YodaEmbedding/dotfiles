@@ -29,10 +29,6 @@ local mappings = {
   { "gCo", vim.lsp.buf.outgoing_calls,   desc = "Outgoing calls",        cond = not _G.plugin_loaded("telescope.nvim") },
   { "gS",  vim.lsp.buf.document_symbol,  desc = "Document symbols",      cond = not _G.plugin_loaded("telescope.nvim") },
   { "gW",  vim.lsp.buf.workspace_symbol, desc = "Workspace symbols",     cond = not _G.plugin_loaded("telescope.nvim") },
-
-  -- Diagnostics fallback
-  { "[d", vim.diagnostic.goto_prev, desc = "Go to previous diagnostic",  cond = not _G.plugin_loaded("delimited.nvim") },
-  { "]d", vim.diagnostic.goto_next, desc = "Go to next diagnostic",      cond = not _G.plugin_loaded("delimited.nvim") },
 }
 
 mappings = vim.tbl_filter(function(m)
