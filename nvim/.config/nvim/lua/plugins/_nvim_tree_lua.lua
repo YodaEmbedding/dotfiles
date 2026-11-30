@@ -1,4 +1,8 @@
----Copied from nvim-tree.lua/lua/nvim-tree/actions/node/open-file.lua
+-- usable_win_ids copied from nvim-tree.lua's lua/nvim-tree/actions/node/open-file.lua:
+-- https://github.com/nvim-tree/nvim-tree.lua/blob/e397756d2a79d74314ea4cd3efc41300e91c0ff0/lua/nvim-tree/actions/node/open-file.lua#L22-L50
+-- First copied at 44d9b58 (dotfiles 62dc3ba); last synced at e397756 (b0b246b).
+-- Only adaptation: local requires; filtering otherwise matches upstream.
+-- Used for single-window auto-preview and preview scrolling with tree focus restored.
 ---Get all windows in the current tabpage that aren't NvimTree.
 ---@return table with valid win_ids
 local function usable_win_ids()
