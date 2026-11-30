@@ -1,12 +1,12 @@
 -- usable_win_ids copied from nvim-tree.lua's lua/nvim-tree/actions/node/open-file.lua:
--- https://github.com/nvim-tree/nvim-tree.lua/blob/e397756d2a79d74314ea4cd3efc41300e91c0ff0/lua/nvim-tree/actions/node/open-file.lua#L22-L50
--- First copied at 44d9b58 (dotfiles 62dc3ba); last synced at e397756 (b0b246b).
+-- https://github.com/nvim-tree/nvim-tree.lua/blob/5cc8d425c2bf3c09041a2db3cfff6197e2dce34d/lua/nvim-tree/actions/node/open-file.lua#L29-L52
+-- First copied at 44d9b58 (dotfiles 62dc3ba); previously synced at e397756 (b0b246b).
 -- Only adaptation: local requires; filtering otherwise matches upstream.
 -- Used for single-window auto-preview and preview scrolling with tree focus restored.
 ---Get all windows in the current tabpage that aren't NvimTree.
 ---@return table with valid win_ids
 local function usable_win_ids()
-  local M = require("nvim-tree.actions.node.open-file")
+  local config = require("nvim-tree.config")
   local full_name = require("nvim-tree.renderer.components.full-name")
   local view = require("nvim-tree.view")
 
@@ -16,13 +16,8 @@ local function usable_win_ids()
 
   return vim.tbl_filter(function(id)
     local bufid = vim.api.nvim_win_get_buf(id)
-    for option, v in pairs(M.window_picker.exclude) do
-      local ok, option_value
-      if vim.fn.has("nvim-0.10") == 1 then
-        ok, option_value = pcall(vim.api.nvim_get_option_value, option, { buf = bufid })
-      else
-        ok, option_value = pcall(vim.api.nvim_buf_get_option, bufid, option) ---@diagnostic disable-line: deprecated
-      end
+    for option, v in pairs(config.g.actions.open_file.window_picker.exclude) do
+      local ok, option_value = pcall(vim.api.nvim_get_option_value, option, { buf = bufid })
 
       if ok and vim.tbl_contains(v, option_value) then
         return false
